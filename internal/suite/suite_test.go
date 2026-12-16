@@ -1681,8 +1681,8 @@ func TestGetRequiredTests(t *testing.T) {
 		},
 		{
 			Name:               "valid alternate version",
-			Version:            "v1.35",
-			ExpectedTestsCount: 438, // NOTE magic number is count of tests form conformance.yaml
+			Version:            "v1.37",
+			ExpectedTestsCount: 462, // NOTE magic number is count of tests form conformance.yaml
 		},
 		{
 			Name:               "valid with test with version above pr version",
@@ -2254,7 +2254,7 @@ func TestGetLabelsAndCommentsFromSuiteResultsBuffer(t *testing.T) {
 		},
 		{
 			Name:              "invalid with KubernetesVersion",
-			KubernetesVersion: common.Pointer("v1.35"),
+			KubernetesVersion: common.Pointer("v1.36"),
 			PullRequest: &PullRequest{
 				PullRequestQuery:        PullRequestQuery{},
 				Labels:                  []string{},
@@ -2264,20 +2264,20 @@ func TestGetLabelsAndCommentsFromSuiteResultsBuffer(t *testing.T) {
 		},
 		{
 			Name:                    "invalid with KubernetesVersion and KubernetesVersionLatest",
-			KubernetesVersion:       common.Pointer("v1.35"),
-			KubernetesVersionLatest: common.Pointer("v1.35"),
+			KubernetesVersion:       common.Pointer("v1.36"),
+			KubernetesVersionLatest: common.Pointer("v1.36"),
 			PullRequest: &PullRequest{
 				PullRequestQuery:        PullRequestQuery{},
 				Labels:                  []string{},
 				SupportingFiles:         []*PullRequestFile{},
 				ProductYAMLURLDataTypes: map[string]string{},
 			},
-			ExpectedLabels: []string{"conformance-product-submission", "missing-file-README.md", "missing-file-PRODUCT.yaml", "missing-file-e2e.log", "missing-file-junit_01.xml", "release-v1.35", "not-verifiable"},
+			ExpectedLabels: []string{"conformance-product-submission", "missing-file-README.md", "missing-file-PRODUCT.yaml", "missing-file-e2e.log", "missing-file-junit_01.xml", "release-v1.36", "not-verifiable"},
 		},
 		{
 			Name:                    "invalid with non-cuke contents",
-			KubernetesVersion:       common.Pointer("v1.35"),
-			KubernetesVersionLatest: common.Pointer("v1.35"),
+			KubernetesVersion:       common.Pointer("v1.36"),
+			KubernetesVersionLatest: common.Pointer("v1.36"),
 			Buffer:                  bytes.NewBuffer([]byte(`hiiii`)),
 			PullRequest: &PullRequest{
 				PullRequestQuery:        PullRequestQuery{},
